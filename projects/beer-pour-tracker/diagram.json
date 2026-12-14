@@ -4,16 +4,23 @@
   "editor": "wokwi",
   "parts": [
     { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
-    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -230, "left": 150, "attrs": { "pins": "i2c" } },
-    { "type": "wokwi-pushbutton", "id": "btn1", "top": -60, "left": 310, "attrs": { "color": "green" } }
+    { "type": "board-ds18b20", "id": "temp1", "top": -150, "left": 150, "attrs": {} },
+    { "type": "board-ds18b20", "id": "temp2", "top": -240, "left": 60, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "flow", "top": -60, "left": 250, "attrs": { "color": "green" } },
+    { "type": "wokwi-potentiometer", "id": "pressure", "top": 40, "left": 300, "attrs": {} }
   ],
   "connections": [
-    [ "lcd1:GND", "uno:GND.1", "black", [] ],
-    [ "lcd1:VCC", "uno:5V", "red", [ "h-174", "v410", "*", "v-30" ] ],
-    [ "lcd1:SDA", "uno:A4.2", "blue", [] ],
-    [ "lcd1:SCL", "uno:A5.2", "green", [] ],
-    [ "btn1:1.l", "uno:2", "orange", [ "h-10", "*", "v20" ] ],
-    [ "btn1:2.r", "uno:GND.3", "black", [ "h15", "v260" ] ]
+    [ "temp1:GND", "uno:GND.1", "black", [ "v74" ] ],
+    [ "temp1:DQ", "uno:4", "green", [ "v54" ] ],
+    [ "temp1:VCC", "uno:5V", "red", [ "v14", "h222", "v321" ] ],
+    [ "temp2:GND", "uno:GND.1", "black", [ "v174" ] ],
+    [ "temp2:DQ", "uno:5", "blue", [ "v154" ] ],
+    [ "temp2:VCC", "uno:5V", "red", [ "v14", "h322", "v419" ] ],
+    [ "flow:1.l", "uno:2", "orange", [] ],
+    [ "flow:2.l", "uno:GND.3", "black", [ "v18", "h35", "v213" ] ],
+    [ "pressure:GND", "uno:GND.2", "black", [ "v102.5" ] ],
+    [ "pressure:SIG", "uno:A0", "purple", [ "v110.5" ] ],
+    [ "pressure:VCC", "uno:5V", "red", [ "v124.5" ] ]
   ],
   "dependencies": {}
 }

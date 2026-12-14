@@ -14,6 +14,18 @@
     }
   });
 
+  // @wokwi/elements has no DS18B20
+  customElements.define('board-ds18b20', class extends HTMLElement {
+    pinInfo = ['GND', 'DQ', 'VCC'].map((name, i) => ({ name, x: 10 + i * 10, y: 56 }));
+    connectedCallback() {
+      this.innerHTML = `<svg width="40" height="60" font-family="sans-serif" font-size="4" fill="#fff" text-anchor="middle">
+        <rect x="2" width="36" height="30" rx="4" fill="#222"/>
+        <text x="20" y="13" font-size="5">DS18B20</text>
+        ${this.pinInfo.map(p => `<rect x="${p.x - 1}" y="30" width="2" height="26" fill="#999"/><text x="${p.x}" y="27">${p.name}</text>`).join('')}
+      </svg>`;
+    }
+  });
+
   // Seeed XIAO ESP32-C6 (top view, USB up)
   customElements.define('board-xiao-esp32-c6', class extends HTMLElement {
     pinInfo = [...['D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6'].map((name, i) => ({ name, x: 5, y: 22 + i * 10 })),

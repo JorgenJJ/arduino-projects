@@ -37,7 +37,7 @@ Each project has a [Wokwi](https://wokwi.com) `diagram.json`. The website draws 
 
 To edit a diagram visually, start a new Arduino Uno project on [wokwi.com](https://wokwi.com/projects/new/arduino-uno). Paste `diagram.json` into the `diagram.json` tab, edit it, and copy it back. The format is in the [Wokwi docs](https://docs.wokwi.com/diagram-format).
 
-The website draws parts from [@wokwi/elements](https://github.com/wokwi/wokwi-elements). The I2C OLED (`board-ssd1306`) is not in that library, so `wokwi.js` draws a simple one.
+The website draws parts from [@wokwi/elements](https://github.com/wokwi/wokwi-elements). The I2C OLED (`board-ssd1306`) and the DS18B20 (`board-ds18b20`) are not in that library, so `wokwi.js` draws simple ones.
 
 ## Website
 
